@@ -1,0 +1,28 @@
+
+> react-ai-assistant@0.0.0 lint
+> eslint .
+
+
+C:\Users\bkaar\.gemini\antigravity\react-ai-assistant\src\components\ChatMockup.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\bkaar\.gemini\antigravity\react-ai-assistant\src\components\Features.jsx
+  3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\bkaar\.gemini\antigravity\react-ai-assistant\src\components\Hero.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\bkaar\.gemini\antigravity\react-ai-assistant\src\components\Navbar.jsx
+  3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\bkaar\.gemini\antigravity\react-ai-assistant\src\components\Pricing.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\bkaar\.gemini\antigravity\react-ai-assistant\src\components\SignIn.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\bkaar\.gemini\antigravity\react-ai-assistant\src\components\SignUp.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+✖ 7 problems (7 errors, 0 warnings)
+

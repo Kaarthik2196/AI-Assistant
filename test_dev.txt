@@ -1,0 +1,10 @@
+
+> react-ai-assistant@0.0.0 dev
+> vite
+
+[31merror when starting dev server:
+Error: listen EACCES: permission denied ::1:5173
+    at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+    at listenInCluster (node:net:1997:12)
+    at GetAddrInfoReqWrap.callback (node:net:2206:7)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:133:8)[39m

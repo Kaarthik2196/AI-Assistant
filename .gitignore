@@ -1,0 +1,17 @@
+node_modules
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Android / Gradle build outputs & caches
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+*.iml
+local.properties
+*.apk
+*.aab
+*.dex
+*.log

@@ -1,0 +1,113 @@
+version: "3.9"
+
+# ────────────────────────────────────────────────────────────────────────────
+# Docker Compose — Microservices Architecture
+# ────────────────────────────────────────────────────────────────────────────
+# Services:
+#   redis          : Shared session & semantic cache
+#   auth-service   : Authentication & OTP (port 8001)
+#   chat-service   : AI chat & history  (port 8002)
+#   payment-service: Payments & billing (port 8003)
+#   research-service: Deep research     (port 8004)
+#   gateway        : API gateway proxy  (port 8000)
+# ────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  redis:
+    image: redis/redis-stack:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: auth-service
+    ports:
+      - "8001:8001"
+    env_file: ./auth-service/.env
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    volumes:
+      - ../backend/db.sqlite3:/app/backend/db.sqlite3
+    restart: unless-stopped
+    command: python manage.py runserver 0.0.0.0:8001
+
+  chat-service:
+    build:
+      context: ./chat-service
+      dockerfile: Dockerfile
+    container_name: chat-service
+    ports:
+      - "8002:8002"
+    env_file: ./chat-service/.env
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    volumes:
+      - ../backend/db.sqlite3:/app/backend/db.sqlite3
+      - ../backend/.cache:/app/backend/.cache
+    restart: unless-stopped
+    command: python manage.py runserver 0.0.0.0:8002
+
+  payment-service:
+    build:
+      context: ./payment-service
+      dockerfile: Dockerfile
+    container_name: payment-service
+    ports:
+      - "8003:8003"
+    env_file: ./payment-service/.env
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    volumes:
+      - ../backend/db.sqlite3:/app/backend/db.sqlite3
+    restart: unless-stopped
+    command: python manage.py runserver 0.0.0.0:8003
+
+  research-service:
+    build:
+      context: ./research-service
+      dockerfile: Dockerfile
+    container_name: research-service
+    ports:
+      - "8004:8004"
+    env_file: ./research-service/.env
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    volumes:
+      - ../backend/db.sqlite3:/app/backend/db.sqlite3
+      - ../backend/.cache:/app/backend/.cache
+    restart: unless-stopped
+    command: python manage.py runserver 0.0.0.0:8004
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: gateway
+    ports:
+      - "8000:8000"
+    env_file: ./gateway/.env
+    environment:
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - CHAT_SERVICE_URL=http://chat-service:8002
+      - PAYMENT_SERVICE_URL=http://payment-service:8003
+      - RESEARCH_SERVICE_URL=http://research-service:8004
+    depends_on:
+      - auth-service
+      - chat-service
+      - payment-service
+      - research-service
+    restart: unless-stopped
+    command: python manage.py runserver 0.0.0.0:8000

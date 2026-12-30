@@ -1,0 +1,5 @@
+Django
+django-cors-headers
+python-dotenv
+certifi
+requests

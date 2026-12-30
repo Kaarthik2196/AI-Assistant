@@ -1,0 +1,11 @@
+{
+    "python.defaultInterpreterPath":  "C:\\Python314\\python.exe",
+    "python.analysis.extraPaths":  [
+                                       "c:\\Users\\bkaar\\.gemini\\antigravity\\.venv\\Lib\\site-packages"
+                                   ],
+    "java.configuration.updateBuildConfiguration":  "interactive",
+    "java.import.gradle.java.home":  "C:\\Program Files\\Android\\Android Studio\\jbr",
+    "java.import.gradle.home":  "C:\\Users\\bkaar\\.gradle\\wrapper\\dists\\gradle-9.5.0-bin\\bvnork1r7n8i6kp5cnkibsc9q\\gradle-9.5.0",
+    "java.import.gradle.version":  "9.5.0",
+    "java.import.gradle.wrapper.enabled":  true
+}

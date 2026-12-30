@@ -1,0 +1,12 @@
+Django
+django-cors-headers
+google-genai
+python-dotenv
+razorpay
+sentence-transformers
+redis
+openai
+anthropic
+psycopg2-binary
+python-dateutil
+requests

@@ -1,0 +1,8 @@
+Django
+django-cors-headers
+python-dotenv
+certifi
+google-genai
+sentence-transformers
+redis
+numpy
